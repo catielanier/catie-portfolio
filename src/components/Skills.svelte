@@ -31,6 +31,7 @@
 	import websockets from "../assets/websockets.svg";
 	import docker from "../assets/docker.svg";
 	import shell from "../assets/shell.svg";
+	import marko from "../assets/marko.svg";
 
 	const skills = [
 		{ name: "JavaScript", type: "Frontend", file: javascript },
@@ -38,6 +39,7 @@
 		{ name: "React", type: "Frontend", file: react },
 		{ name: "Vue", type: "Frontend", file: vue },
 		{ name: "Svelte", type: "Frontend", file: svelte },
+		{ name: "Marko", type: "Frontend", file: marko },
 		{ name: "Tailwind CSS", type: "Frontend", file: tailwind },
 		{ name: "Sass", type: "Frontend", file: sass },
 		{ name: "HTML5", type: "Frontend", file: html },
