@@ -4,24 +4,52 @@
 	import jobHunt from "../assets/job-hunt.png";
 	import whiffCityScoreboard from "../assets/whiff-city-scoreboard.png";
 	import smrt from "../assets/smrt.png";
-	import portico from "../assets/portico.png"
-	import fuxi from '../assets/fuxi.png'
+	import portico from "../assets/portico.png";
+	import fuxi from "../assets/fuxi.png";
+	import jitg from "../assets/jitg.png";
 
 	const portfolioPieces = [
 		{
+			title: "Josh in the Ghetto",
+			tools: "Marko Run / TypeScript / PHP / WordPress / MySQL",
+			description:
+				"A revival of my original webcomic, built using a custom headless publishing platform. The WordPress backend provides scheduled comic publication, storyline management, chronological archives, view analytics, secure previews, and moderated reader comments. The server-rendered Marko Run frontend recreates the aesthetic of early-2000s webcomics while supporting modern accessibility and responsive design.",
+			previewLink: "https://jitg.net",
+			githubRepos: [
+				{
+					path: "joshintheghetto/jitg-web",
+					label: "View the frontend source code.",
+				},
+				{
+					path: "joshintheghetto/jitg-core-plugin",
+					label: "View the WordPress plugin source code.",
+				},
+			],
+			file: jitg,
+		},
+		{
 			title: "Fuxi",
-			tools: "Vue / Firebase / CSS / PWA",
-			description: "This app is a Mandarin vocabulary learning tool I built for self-study of Chinese. It features 2,800 vocabulary cards across 28 themed decks, with randomized reviews that test users on both Pinyin pronunciation and English definitions. It includes a custom Pinyin input converter, offline vocabulary access through PWA caching, and printable flashcards for physical study. Users can practice without an account, or register to save their results and track their progress over time.",
+			tools: "Vue / Firebase / Python / CSS / PWA",
+			description:
+				"Fuxi is a Mandarin vocabulary learning app I built for self-study, with 2,800 vocabulary cards across 28 themed decks. Randomized reviews test both Pinyin pronunciation and English definitions, with custom Pinyin input, listening quizzes, printable flashcards, and offline access through PWA caching. Users can practice anonymously or create an account to save results and track progress over time. A custom scraper downloads pronunciation audio as new decks are added.",
 			previewLink: "https://fuxi.catielanier.ca",
-			githubRepo: "fuxi",
-			file: fuxi
+			githubRepos: [
+				{
+					path: "catielanier/fuxi",
+				},
+			],
+			file: fuxi,
 		},
 		{
 			title: "Portico",
 			tools: "Go / Cobra / Bubble Tea / Lip Gloss / Gentoo Linux / Portage",
 			description:
 				"This app is a TUI frontend for Gentoo Portage, aimed to ease the barrier of entry into the distribution. It checks chosen atoms for package masking, license acceptance, and allows users to read and choose which USE flags to build the atom with before calculating the dependencies and using emerge to install.",
-			githubRepo: "portico",
+			githubRepos: [
+				{
+					path: "catielanier/portico",
+				},
+			],
 			file: portico,
 		},
 		{
@@ -30,17 +58,25 @@
 			description:
 				"A website for a local day spa that I made to modernize the client's business website, built to her specifications. Svelte was used for fast builds and low bundle size. I included a carousel gallery to showcase her studio, and helped maintain her solid SEO rankings.",
 			previewLink: "https://elixirdayspa.ca",
-			githubRepo: "elixir-day-spa",
+			githubRepos: [
+				{
+					path: "catielanier/elixir-day-spa",
+				},
+			],
 			file: elixir,
 		},
-	        {
+		{
 			title: "Whiff City Scoreboard",
 			tools: "Svelte / TypeScript / Firebase / Websockets / CSS",
 			description:
 				"Developed a cross-platform web app for SMRT eSports that delivers a live-updating, stream-ready scoreboard overlay compatible with OBS and XSplit. Integrated Start.gg’s GraphQL API for match queue retrieval and score submission, with a debounced UI for real-time updates. Also built a stream queue to notify players onsite of upcoming streamed matches.",
 			previewLink:
 				"https://scoreboard.smrtesports.com/scoreboard/-ONME5VZUomKnVpSicbz",
-			githubRepo: "whiff-city-firebase",
+			githubRepos: [
+				{
+					path: "smrtesports/whiff-city-firebase",
+				},
+			],
 			file: whiffCityScoreboard,
 		},
 		{
@@ -49,7 +85,11 @@
 			description:
 				"A website I made using SSR in Next.js for an eSports organization. The site features i18n in Korean, Japanese, Mandarin, Spanish, and French, as well as a rotating gallery of event photos and a custom component for sanitizing anchor links from i18n dictionaries. Future plans include dynamic event pages and a blog.",
 			previewLink: "https://smrtesports.com",
-			githubRepo: "smrt-esports",
+			githubRepos: [
+				{
+					path: "smrtesports/smrt-esports",
+				},
+			],
 			file: smrt,
 		},
 		{
@@ -58,7 +98,11 @@
 			description:
 				"This note app is designed for the storage and retrieval of notes meant for specific scenarios, such as matchups within competitive gaming. You are also able to further filter the notes based on specified data, so as to make them easier to read.",
 			previewLink: "https://checkthenotez.com",
-			githubRepo: "notez",
+			githubRepos: [
+				{
+					path: "catielanier/notez",
+				},
+			],
 			file: notez,
 		},
 		{
@@ -67,7 +111,11 @@
 			description:
 				"This app allows you to track your job applications more easily. With this app, you can create, update and delete job applications and their statuses, as well as track the job posting and your contact within the company. It also shows you statistics on your job hunt.",
 			previewLink: "https://job-hunt.catielanier.ca",
-			githubRepo: "job-hunt",
+			githubRepos: [
+				{
+					path: "catielanier/job-hunt",
+				},
+			],
 			file: jobHunt,
 		},
 	];
@@ -77,7 +125,7 @@
 	<div class="container">
 		<h2>Portfolio</h2>
 
-		{#each portfolioPieces as piece, i}
+		{#each portfolioPieces as piece}
 			<article class="project">
 				<div class="media">
 					<img
@@ -92,26 +140,32 @@
 					<h3>{piece.title}</h3>
 					<p class="tools">{piece.tools}</p>
 					<p>{piece.description}</p>
+
 					{#if piece.previewLink}
-					    <p class="links">
-						<a
-							href={piece.previewLink}
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							<span>View the project online.</span>
-						</a>
-					    </p>
+						<p class="links">
+							<a
+								href={piece.previewLink}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								<span>View the project online.</span>
+							</a>
+						</p>
 					{/if}
-					<p class="links">
-						<a
-							href={`https://github.com/catielanier/${piece.githubRepo}`}
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							<span>View the source code.</span>
-						</a>
-					</p>
+
+					{#each piece.githubRepos ?? [] as repo (repo.path)}
+						<p class="links">
+							<a
+								href={`https://github.com/${repo.path}`}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								<span>
+									{repo.label ?? "View the source code."}
+								</span>
+							</a>
+						</p>
+					{/each}
 				</div>
 			</article>
 		{/each}
